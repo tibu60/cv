@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% include "navbar.html" %}
+
+<!-- Fondo principal -->
+<div class="bg-gradient-to-b from-black via-gray-900 to-black text-white">
+
+  <!-- Features Section -->
+  <section class="relative px-6 py-20 sm:px-10 border-t border-b border-neutral-800 backdrop-blur-sm">
+    
+    <!-- Encabezado -->
+    <div class="text-center max-w-3xl mx-auto">
+      <p class="uppercase text-sm tracking-widest text-gray-400 font-semibold mb-2">
+        Apps
+      </p>
+      <h2 class="text-4xl sm:text-5xl font-extrabold bg-gradient-to-br from-white to-gray-400 text-transparent bg-clip-text">
+       Selecciona la aplicacion que mas te interese 
+      </h2>
+      <p class="mt-4 text-gray-400 text-base leading-relaxed">
+        Construidas con Python , Django , Tailwind Css
+      </p>
+    </div>
+
+    <!-- Tarjetas de características -->
+    <div class="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto z-10 relative">
+      
+      <!-- Feature 1 -->
+      <div class="bg-neutral-900/50 border border-neutral-800 rounded-2xl p-8 text-center shadow-lg hover:shadow-purple-700/30 transition duration-300">
+        <div class="mx-auto h-12 w-12 flex items-center justify-center rounded-md border border-purple-500 bg-gradient-to-br from-indigo-500 to-purple-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path d="M19 3h-4a2 2 0 0 0-2 2v12a4 4 0 0 0 8 0v-12a2 2 0 0 0 -2 -2"/>
+            <path d="M13 7.35l-2 -2a2 2 0 0 0 -2.828 0l-2.828 2.828a2 2 0 0 0 0 2.828l9 9"/>
+            <path d="M7.3 13h-2.3a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h12"/>
+            <line x1="17" y1="17" x2="17" y2="17.01"/>
+          </svg>
+        </div>
+        <h3 class="mt-6 text-lg font-semibold text-white">Borrachito.com</h3>
+        <p class="mt-3 text-gray-400 text-sm leading-relaxed">Tienda Virtual personalizada</p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="bg-neutral-900/50 border border-neutral-800 rounded-2xl p-8 text-center shadow-lg hover:shadow-purple-700/30 transition duration-300">
+        <div class="mx-auto h-12 w-12 flex items-center justify-center rounded-md border border-purple-500 bg-gradient-to-br from-indigo-500 to-purple-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <polyline points="13 3 13 10 19 10 11 21 11 14 5 14 13 3"/>
+          </svg>
+        </div>
+        <h3 class="mt-6 text-lg font-semibold text-white">Marketplace</h3>
+        <p class="mt-3 text-gray-400 text-sm leading-relaxed">Tienda online, registrate y vende!.</p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="bg-neutral-900/50 border border-neutral-800 rounded-2xl p-8 text-center shadow-lg hover:shadow-purple-700/30 transition duration-300">
+        <div class="mx-auto h-12 w-12 flex items-center justify-center rounded-md border border-purple-500 bg-gradient-to-br from-indigo-500 to-purple-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4"/>
+            <line x1="14.5" y1="5.5" x2="18.5" y2="9.5"/>
+            <polyline points="12 8 7 3 3 7 8 12"/>
+            <line x1="7" y1="8" x2="5.5" y2="9.5"/>
+            <polyline points="16 12 21 17 17 21 12 16"/>
+            <line x1="16" y1="17" x2="14.5" y2="18.5"/>
+          </svg>
+        </div>
+        <h3 class="mt-6 text-lg font-semibold text-white">Gestor de Tienda</h3>
+        <p class="mt-3 text-gray-400 text-sm leading-relaxed">Aplicacion de escritorio para controlar ingreso y salida de productos</p>
+      </div>
+
+    </div>
+
+    <!-- Decoraciones de fondo -->
+    <div class="absolute bottom-0 left-0 h-1/3 w-full z-0"
+         style="background: linear-gradient(to right top, rgba(79, 70, 229, 0.1), transparent 80%)"></div>
+    <div class="absolute bottom-0 right-0 h-1/3 w-full z-0"
+         style="background: linear-gradient(to left top, rgba(220, 38, 38, 0.1), transparent 80%)"></div>
+  </section>
+</div>
+
+{% include "footer.html" %}
+
+{% endblock content %}

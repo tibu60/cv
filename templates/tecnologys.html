@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% include "navbar.html" %}
+
+<!-- Fondo degradado negro -->
+<div class="bg-gradient-to-b from-black via-gray-900 to-black text-white min-h-screen w-full py-16 px-4 sm:px-10">
+
+  <div class="max-w-7xl mx-auto flex flex-col gap-12">
+    
+    <!-- Título -->
+    <div class="text-center">
+      <h2 class="text-4xl font-extrabold tracking-tight bg-gradient-to-br from-white to-gray-300 text-transparent bg-clip-text">Sobre mí</h2>
+      <p class="mt-4 text-gray-400 text-lg max-w-2xl mx-auto">
+        Soy un desarrollador web fullstack apasionado por crear experiencias digitales funcionales y atractivas.
+      </p>
+      <div class="mt-2 flex justify-center gap-2">
+        <div class="w-16 h-1 bg-rose-500 rounded-full"></div>
+        <div class="w-8 h-1 bg-rose-500 rounded-full"></div>
+      </div>
+    </div>
+
+    <!-- Información y habilidades -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      
+      <!-- Columna izquierda -->
+      <div class="space-y-6">
+        <h4 class="text-xl font-semibold">Soy Guillermo Penas, <span class="text-rose-500">Desarrollador Web</span></h4>
+        <p class="text-gray-300">
+          Me especializo en tecnologías modernas como Django, Python y Tailwind CSS. Me gusta construir soluciones que mezclen código limpio, diseño moderno y rendimiento.
+        </p>
+
+        <!-- Datos personales -->
+        <div class="grid sm:grid-cols-2 gap-6 text-sm text-gray-400 font-medium">
+          <ul class="space-y-2">
+            <li><span class="text-white font-semibold">Sitio web:</span> www.guillermopenas.dev</li>
+            <li><span class="text-white font-semibold">Grado:</span> Autodidacta</li>
+            <li><span class="text-white font-semibold">Ubicación:</span> Lima, Perú</li>
+          </ul>
+          <ul class="space-y-2">
+            <li><span class="text-white font-semibold">Correo:</span> metabit96@gmail.com</li>
+            <li><span class="text-white font-semibold">Teléfono:</span> +51 943 643 843</li>
+            <li><span class="text-white font-semibold">Trabajo:</span> Remoto</li>
+            <li><span class="text-white font-semibold">Freelance:</span> Disponible</li>
+          </ul>
+        </div>
+
+        <!-- Botones -->
+        <div class="flex gap-4 mt-4">
+          <a href="{% url "contact" %}" class="px-6 py-2 bg-rose-600 hover:bg-rose-700 transition rounded-full font-semibold text-white">Contactame</a>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Habilidades -->
+      <div class="space-y-6">
+
+        <!-- WordPress -->
+        <div>
+          <div class="flex justify-between font-semibold text-sm">
+            <span>Python</span>
+            <span>100%</span>
+          </div>
+          <div class="w-full h-2 bg-gray-700 rounded-full mt-1">
+            <div class="h-full bg-rose-500 rounded-full" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- HTML / CSS / JS -->
+        <div>
+          <div class="flex justify-between font-semibold text-sm">
+            <span>Django</span>
+            <span>100%</span>
+          </div>
+          <div class="w-full h-2 bg-gray-700 rounded-full mt-1">
+            <div class="h-full bg-rose-500 rounded-full" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- PHP / Laravel -->
+        <div>
+          <div class="flex justify-between font-semibold text-sm">
+            <span>Python tkinter</span>
+            <span>80%</span>
+          </div>
+          <div class="w-full h-2 bg-gray-700 rounded-full mt-1">
+            <div class="h-full bg-rose-500 rounded-full" style="width: 80%"></div>
+          </div>
+        </div>
+
+        <!-- Vue / Nuxt -->
+        <div>
+          <div class="flex justify-between font-semibold text-sm">
+            <span>React</span>
+            <span>85%</span>
+          </div>
+          <div class="w-full h-2 bg-gray-700 rounded-full mt-1">
+            <div class="h-full bg-rose-500 rounded-full" style="width: 85%"></div>
+          </div>
+        </div>
+
+        <!-- NestJS -->
+        <div>
+          <div class="flex justify-between font-semibold text-sm">
+            <span>PostgreSQL</span>
+            <span>100%</span>
+          </div>
+          <div class="w-full h-2 bg-gray-700 rounded-full mt-1">
+            <div class="h-full bg-rose-500 rounded-full" style="width: 100%"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% include "footer.html" %}
+
+{% endblock content %}

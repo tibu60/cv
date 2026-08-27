@@ -1,0 +1,71 @@
+# ============================
+# Python / Django
+# ============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Entornos virtuales
+venv/
+env/
+.venv/
+.env/
+ENV/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Migraciones (opcional: descomenta solo si NO quieres versionarlas)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# Variables de entorno / secretos
+.env
+.env.*
+!.env.example
+
+# ============================
+# Node / React
+# ============================
+node_modules/
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# Logs de npm/yarn
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ============================
+# Editor / SO
+# ============================
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ============================
+# Testing / Cobertura
+# ============================
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+coverage/
+
+# ============================
+# Otros
+# ============================
+*.sqlite3
+*.bak
+.mypy_cache/

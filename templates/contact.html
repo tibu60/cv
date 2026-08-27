@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+  {% if messages %}
+    <div class="fixed inset-0 flex items-center justify-center z-50" x-data="{ open: true }" x-show="open">
+      <div class="fixed inset-0 bg-black bg-opacity-50" @click="open = false"></div>
+      <div class="bg-white p-6 rounded-lg shadow-lg z-50 max-w-sm mx-auto" x-transition>
+        {% for message in messages %}
+          <div class="flex items-start gap-2">
+            {% if message.tags == 'success' %}
+              <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+            {% elif message.tags == 'warning' %}
+              <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z"/>
+              </svg>
+            {% endif %}
+            <p class="text-sm text-gray-800">{{ message }}</p>
+          </div>
+          <div class="mt-4 text-right">
+            <button @click="open = false" class="text-sm text-indigo-600 hover:underline">Cerrar</button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+
+
+
+{% include "navbar.html" %}
+
+<!-- Fondo oscuro con degradado -->
+<div class="bg-gradient-to-b from-black via-gray-900 to-black text-white">
+
+  <section class="relative px-4 sm:px-6 lg:px-8 py-20">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Imagen y datos -->
+      <div class="relative">
+        <img src="https://pagedone.io/asset/uploads/1696488602.png" alt="Contacto" class="w-full h-full rounded-2xl object-cover opacity-80" />
+        <div class="absolute top-10 left-10">
+          <h1 class="text-white text-4xl font-bold">Contáctame</h1>
+        </div>
+        <div class="absolute bottom-0 w-full p-6 bg-black bg-opacity-70 backdrop-blur rounded-b-2xl">
+          <div class="space-y-4">
+            <div class="flex items-center space-x-4">
+              <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path d="M22 16.92V19a2 2 0 01-2.18 2A19.72 19.72 0 013 5.18 2 2 0 015 3h2.09a2 2 0 012 1.72 12.06 12.06 0 006.29 6.29 2 2 0 011.72 2V16.92z"></path>
+              </svg>
+              <span class="text-gray-300 font-medium">+51 943 643 843</span>
+            </div>
+            <div class="flex items-center space-x-4">
+              <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path d="M16 12H8m8 0a4 4 0 01-8 0m8 0a4 4 0 00-8 0m4 4v2m0-6V8m4 10H8"></path>
+              </svg>
+              <span class="text-gray-300 font-medium">metabit96@gmail.com</span>
+            </div>
+            <div class="flex items-center space-x-4">
+              <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path d="M12 2C8.134 2 5 5.134 5 9c0 4.5 7 13 7 13s7-8.5 7-13c0-3.866-3.134-7-7-7z"></path>
+                <circle cx="12" cy="9" r="2.5"></circle>
+              </svg>
+              <span class="text-gray-300 font-medium">Lima, Perú</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="bg-neutral-900/60 p-8 rounded-2xl shadow-xl border border-neutral-800">
+        <h2 class="text-3xl font-bold text-indigo-400 mb-8">Envíame un mensaje</h2>
+        <form action="{% url 'contact' %}" method="POST" class="space-y-6">
+          {% csrf_token %}
+          <div>
+            <label class="block mb-2 text-sm font-medium text-gray-300">Nombre</label>
+            <input type="text" placeholder="Tu nombre" name='nombre'
+              class="w-full p-3 bg-black border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block mb-2 text-sm font-medium text-gray-300">Correo</label>
+            <input type="email" placeholder="ejemplo@correo.com" name='email'
+              class="w-full p-3 bg-black border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block mb-2 text-sm font-medium text-gray-300">Número</label>
+            <input type="text" placeholder="Tu número" name='numero'
+              class="w-full p-3 bg-black border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block mb-2 text-sm font-medium text-gray-300">Mensaje</label>
+            <textarea rows="4" placeholder="Escribe tu mensaje" name='mensaje'
+              class="w-full p-3 bg-black border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+          <div>
+            <button type="submit"
+              class="w-full bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700 transition duration-300">
+              Enviar mensaje
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+{% include "footer.html" %}
+{% endblock content %}
